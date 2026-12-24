@@ -10,3 +10,7 @@ Le pipeline inclut les étapes suivantes :
     Compilation et Tests : Le code est compilé et les tests unitaires sont exécutés.
     Analyse avec SonarQube : Le code est soumis à une analyse statique par SonarQube pour détecter les bugs, vulnérabilités, et mauvaises pratiques.
     Reporting et Validation : SonarQube génère un rapport de qualité. Si des seuils critiques sont dépassés, le pipeline échoue.
+
+## Configuration Jenkins
+
+Le token SonarQube n'est plus en clair dans le `Jenkinsfile` : créez dans Jenkins un credential de type « Secret text » avec l'ID `sonarqube-token`, et configurez le serveur SonarQube `SQserver` (Manage Jenkins → System). Le pipeline lit le token via `credentials('sonarqube-token')` et le passe au scanner avec `-Dsonar.token`.

@@ -1,0 +1,12 @@
+# Build Maven
+target/
+
+# SonarQube scanner
+.scannerwork/
+sonar-scanner-*/
+
+# Secrets et fichiers locaux
+.env*
+*.pem
+*.key
+*.log
