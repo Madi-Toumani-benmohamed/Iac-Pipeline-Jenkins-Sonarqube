@@ -10,8 +10,8 @@ pipeline {
         SONARQUBE_SERVER = 'SQserver'
         // URL de votre serveur SonarQube
         SONAR_HOST_URL = 'http://192.168.56.104:9000'
-        // Jeton d'authentification SonarQube
-        SONAR_AUTH_TOKEN = 'sqa_3240dc52df9918c0208c65fbcd95c489851cc2e2'
+        // Jeton SonarQube : credential Jenkins (Secret text) d'ID 'sonarqube-token', jamais en clair dans le code
+        SONAR_AUTH_TOKEN = credentials('sonarqube-token')
     }
 
     stages {
@@ -35,7 +35,7 @@ pipeline {
                             -Dsonar.projectKey=sonar-jenkins \
                             -Dsonar.sources=src/php/ \
                             -Dsonar.host.url=${SONAR_HOST_URL} \
-                            -Dsonar.login=${SONAR_AUTH_TOKEN}
+                            -Dsonar.token=${SONAR_AUTH_TOKEN}
                         """
                         
                  
